@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avvento con Alec Ross</title>
+<meta name="claude:search" content="Calendario dell'avvento natalizio con 25 citazioni di Alec Ross. Ha la neve che cade, una finestra della casa degli elfi che si apre su un breve video e una citazione ogni giorno di dicembre.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --night:#12301f;
+  --pine:#1d4a2f;
+  --pine-2:#2a6642;
+  --cream:#fff4e0;
+  --red:#c0322f;
+  --red-2:#8f2020;
+  --gold:#f2c75c;
+  --muted:#c9d8c4;
+  --card:#1b3d2a;
+  --line:rgba(242,199,92,.35);
+  --locked:#24432f;
+  --font-display:'Mountains of Christmas', 'Brush Script MT', cursive;
+  --font-body:'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--night);color:var(--cream);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:28px 16px 56px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 4px;font-weight:600;text-align:center}
+h1{font-family:var(--font-display);font-weight:700;font-size:54px;line-height:1.05;margin:0 0 8px;text-align:center;color:var(--cream);text-shadow:0 3px 0 var(--red-2)}
+.lede{color:var(--muted);margin:0 0 20px;text-align:center}
+
+.house-wrap{margin:4px 0 30px}
+.elf-house{position:relative;width:260px;height:272px;margin:0 auto;cursor:pointer;border-radius:12px}
+.elf-house:focus-visible{outline:3px solid var(--cream);outline-offset:6px}
+.roof{position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:112px solid var(--red)}
+.roof-snow{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:44px;background:#fff;clip-path:polygon(0 0,100% 0,88% 52%,76% 30%,62% 62%,50% 36%,38% 62%,24% 30%,12% 52%)}
+.house-body{position:absolute;left:30px;right:30px;top:104px;bottom:0;background:#8a5a34;border-radius:4px;border:3px solid #6b4226}
+.elf-window{position:absolute;z-index:2;top:120px;left:50%;transform:translateX(-50%);width:100px;height:118px;border:6px solid var(--gold);border-radius:50px 50px 6px 6px;background:#0e2318;overflow:hidden;padding:0;cursor:pointer}
+.elf-window:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
+.elf-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.elf-shutter{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,var(--pine-2) 0 9px,#1f5034 9px 11px);transition:transform .7s ease;z-index:1}
+.elf-shutter.l{left:0;transform-origin:left center}
+.elf-shutter.r{right:0;transform-origin:right center}
+.elf-house.open .elf-shutter.l{transform:perspective(400px) rotateY(-100deg)}
+.elf-house.open .elf-shutter.r{transform:perspective(400px) rotateY(100deg)}
+.elf-door{position:absolute;bottom:0;right:30px;width:48px;height:84px;background:var(--pine);border:4px solid var(--gold);border-bottom:0;border-radius:24px 24px 0 0}
+.elf-caption{text-align:center;margin:12px 0 0;color:var(--gold);font-size:15px;font-weight:600}
+
+.stage{position:fixed;inset:0;z-index:5;background:rgba(6,20,13,.84);display:flex;align-items:center;justify-content:center;padding:16px}
+.stage[hidden]{display:none}
+.stage-inner{display:flex;flex-direction:column;align-items:center;gap:14px;animation:pop .6s cubic-bezier(.2,.8,.2,1) both}
+#stage-video{display:block;max-height:72vh;max-width:86vw;border-radius:18px;border:6px solid var(--gold);background:#000}
+@keyframes pop{from{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(.18)}to{opacity:1;transform:none}}
+
+.btn{font:inherit;font-weight:600;font-size:15px;color:var(--cream);background:var(--red);border:0;border-radius:999px;padding:8px 20px;cursor:pointer}
+.btn:hover{background:var(--red-2)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;min-height:200px;margin-bottom:24px}
+.idle{color:var(--muted);margin:0;font-family:var(--font-display);font-size:26px;line-height:1.3;text-align:center}
+.day{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;font-weight:700}
+blockquote{margin:0 0 12px;font-family:var(--font-display);font-size:26px;line-height:1.3;font-weight:400;text-wrap:pretty;color:var(--cream)}
+.by{margin:0 0 12px;color:var(--muted);font-size:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px}
+.badge.v{background:#2f7d4a;color:var(--cream)}
+.badge.u{background:var(--gold);color:#3a2a06}
+.content[hidden]{display:none}
+.content.rise{animation:rise .5s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.door{position:relative;aspect-ratio:1/1;border-radius:14px;border:2px solid var(--gold);background:var(--card);color:var(--cream);font-family:var(--font-display);font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s ease,background .2s ease}
+.door::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(242,199,92,.45);border-radius:9px;pointer-events:none}
+.door:hover:not(:disabled){transform:translateY(-2px);background:var(--pine-2)}
+.door:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.door.opened{background:var(--red);border-color:var(--gold)}
+.door.opened::before{border-color:rgba(255,244,224,.45)}
+.door.current{box-shadow:0 0 0 3px var(--cream)}
+.door.locked{background:var(--locked);color:rgba(255,244,224,.4);border-color:transparent;cursor:not-allowed}
+.door.locked::before{border-color:rgba(242,199,92,.15)}
+.note{margin:24px 0 0;font-size:14px;color:var(--muted);text-align:center}
+
+@media (prefers-reduced-motion:reduce){
+  .stage-inner,.content.rise{animation:none}
+  .elf-shutter{transition:none}
+  .door{transition:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <p class="eyebrow">Dal 1 al 25 dicembre</p>
+  <h1>Avvento con Alec Ross</h1>
+  <p class="lede">Una citazione per ogni giorno fino a Natale. Apri la casella del giorno per far uscire la citazione.</p>
+
+  <section class="house-wrap" aria-label="Casa degli elfi">
+    <div class="elf-house" id="house" role="button" tabindex="0" aria-label="Apri il messaggio personale di Alec">
+      <div class="roof"></div>
+      <div class="roof-snow"></div>
+      <div class="house-body"></div>
+      <div class="elf-window" id="elf-window" aria-hidden="true">
+        <video class="elf-thumb" src="elfo.mp4#t=0.1" muted playsinline preload="metadata"></video>
+        <span class="elf-shutter l"></span>
+        <span class="elf-shutter r"></span>
+      </div>
+      <div class="elf-door"></div>
+    </div>
+    <p class="elf-caption">Click on the door or window above to receive a personal message for you from Alec.</p>
+  </section>
+
+  <section class="panel" aria-live="polite" aria-label="Citazione del giorno">
+    <p class="idle" id="idle">Apri una casella per scoprire la citazione del giorno.</p>
+    <div class="content" id="content" hidden>
+      <p class="day" id="day"></p>
+      <blockquote id="quote"></blockquote>
+      <p class="by" id="by"></p>
+      <span class="badge" id="badge"></span>
+    </div>
+  </section>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="note">Le citazioni sono in inglese. Quelle con fonte non verificata provengono da raccolte online o da evidenziazioni di lettori: controlla il testo originale prima di condividerle.</p>
+</main>
+
+<div class="stage" id="stage" hidden role="dialog" aria-modal="true" aria-label="Video degli elfi">
+  <div class="stage-inner" id="stage-inner">
+    <video id="stage-video" src="elfo.mp4" playsinline controls preload="auto"></video>
+    <button class="btn" id="stage-close" type="button">Chiudi</button>
+  </div>
+</div>
+
+<script>
+var QUOTES = [
+  {t:"Ninety percent of the world's data has been produced in the last two years.", s:"IMF blog, 2017", v:true},
+  {t:"the anxiety and dislocation that's going to come from the next wave of innovation", s:"Aspen Institute, sul suo libro The Industries of the Future", v:true},
+  {t:"imagination that becomes innovation, which becomes commercialization", s:"Wharton Knowledge, intervista", v:true},
+  {t:"Smart power is using all of the means to engage possible.", s:"Big Think, intervista", v:true},
+  {t:"there is no greater indicator of an innovative culture than the empowerment of women.", s:"The Industries of the Future, raccolta su Goodreads", v:false},
+  {t:"Serendipity fades with everything we hand over to algorithms.", s:"quotefancy, raccolta di citazioni", v:false},
+  {t:"venture capital funding in robotics is growing at a steep rate.", s:"quotestats, raccolta di citazioni", v:false},
+  {t:"Adapt or perish, now as ever, is nature's inexorable imperative.", s:"The Industries of the Future, raccolta su Goodreads", v:false},
+  {t:"In effect, the personal returns employees received for their labor were cut in half.", s:"The Raging 2020s, raccolta su Goodreads", v:false},
+  {t:"The next will be built on our own genetic code.", s:"The Industries of the Future, raccolta su Creatosaurus", v:false},
+  {t:"data is the raw material of the information age", s:"intervista riportata da FinancialSense", v:true},
+  {t:"the people who own the data, control the data", s:"The Gazette, Iowa Ideas 2017", v:true},
+  {t:"a data-rich economy, and our ability to harvest meaning from that data", s:"Appian, intervista del 2019", v:true},
+  {t:"There's not an ounce of blue blood in this body.", s:"Carnegie Council, dibattito del 2016", v:true},
+  {t:"I think that robots are more reliable than humans.", s:"Mind Tools, intervista del 2016", v:true},
+  {t:"challenging the middle classes in the most developed economies", s:"The Industries of the Future, raccolta su Goodreads", v:false},
+  {t:"We should never let science and technology overtake our values.", s:"Fox News, intervista del 2016", v:true},
+  {t:"The only way to produce a new social contract is non-incremental.", s:"Conditio Humana, intervista", v:true},
+  {t:"a master of the Tower of Babel", s:"Electronic Design, citando il Wall Street Journal (2016)", v:true},
+  {t:"robots may walk the streets with us, work in the cubicle next to ours", s:"recensione di The Industries of the Future, New York Journal of Books", v:true},
+  {t:"the robots are telling us what to do", s:"Washington Diplomat, intervista del 2016", v:true},
+  {t:"Big data has enabled this quantum leap for the cognitive development of robots.", s:"evidenziazione di un lettore, The Industries of the Future su Goodreads", v:false},
+  {t:"a small earpiece will whisper what is being said to you", s:"Wall Street Journal, 2016, riportata da un blog", v:false},
+  {t:"Want job security? Try online security.", s:"titolo di un suo articolo per WIRED, 2016", v:true},
+  {t:"our first glimpse of a world full of robots in East Asia", s:"evidenziazione di un lettore, The Industries of the Future su Goodreads", v:false}
+];
+
+var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var canvas = document.getElementById('snow');
+if (reduceMotion) {
+  canvas.hidden = true;
+} else {
+  var ctx = canvas.getContext('2d');
+  var W = 0, H = 0, DPR = 1, flakes = [];
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * DPR;
+    canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var n = Math.min(110, Math.floor(W / 9));
+    flakes = [];
+    for (var i = 0; i < n; i++) flakes.push(makeFlake(true));
+  }
+  function makeFlake(anywhere){
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -10,
+      r: 1 + Math.random() * 3,
+      vy: 0.35 + Math.random() * 0.9,
+      sway: 0.2 + Math.random() * 0.6,
+      ph: Math.random() * Math.PI * 2,
+      a: 0.55 + Math.random() * 0.45
+    };
+  }
+  function step(){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.ph += 0.01;
+      f.x += Math.sin(f.ph) * f.sway;
+      f.y += f.vy;
+      if (f.y > H + 6) { flakes[i] = makeFlake(false); f = flakes[i]; }
+      ctx.globalAlpha = f.a;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(step);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(step);
+}
+
+var win = document.getElementById('elf-window');
+var house = document.getElementById('house');
+var stage = document.getElementById('stage');
+var stageInner = document.getElementById('stage-inner');
+var sv = document.getElementById('stage-video');
+var sc = document.getElementById('stage-close');
+
+function openStage(){
+  var r = win.getBoundingClientRect();
+  stageInner.style.setProperty('--dx', (r.left + r.width / 2 - window.innerWidth / 2) + 'px');
+  stageInner.style.setProperty('--dy', (r.top + r.height / 2 - window.innerHeight / 2) + 'px');
+  house.classList.add('open');
+  stage.hidden = false;
+  sv.currentTime = 0;
+  var p = sv.play();
+  if (p && p.catch) p.catch(function(){});
+  sc.focus();
+}
+function closeStage(){
+  sv.pause();
+  stage.hidden = true;
+  house.classList.remove('open');
+  house.focus();
+}
+house.addEventListener('click', openStage);
+house.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStage(); } });
+sc.addEventListener('click', closeStage);
+stage.addEventListener('click', function(e){ if (e.target === stage) closeStage(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !stage.hidden) closeStage(); });
+
+var grid = document.getElementById('grid');
+var content = document.getElementById('content');
+var idle = document.getElementById('idle');
+var now = new Date();
+var isDecember = now.getMonth() === 11;
+var today = now.getDate();
+function unlocked(d){ return isDecember && d <= today; }
+
+var KEY = 'avvento-alec-ross-aperte';
+var opened = [];
+try { opened = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { opened = []; }
+function saveOpened(){ try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch (e) {} }
+
+for (var d = 1; d <= 25; d++) {
+  (function(day){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'door';
+    btn.textContent = day;
+    if (unlocked(day)) {
+      btn.setAttribute('aria-label', 'Giorno ' + day);
+      if (opened.indexOf(day) !== -1) btn.classList.add('opened');
+      btn.addEventListener('click', function(){ show(day, btn); });
+    } else {
+      btn.classList.add('locked');
+      btn.disabled = true;
+      btn.setAttribute('aria-label', 'Giorno ' + day + ', non ancora disponibile');
+      btn.title = 'Disponibile il ' + day + ' dicembre';
+    }
+    grid.appendChild(btn);
+  })(d);
+}
+
+function show(day, btn){
+  var q = QUOTES[day - 1];
+  idle.hidden = true;
+  content.hidden = false;
+  document.getElementById('day').textContent = 'Giorno ' + day;
+  document.getElementById('quote').textContent = '\u201C' + q.t + '\u201D';
+  document.getElementById('by').textContent = 'Fonte: ' + q.s;
+  var badge = document.getElementById('badge');
+  badge.textContent = q.v ? 'Fonte verificata' : 'Fonte non verificata';
+  badge.className = 'badge ' + (q.v ? 'v' : 'u');
+  content.classList.remove('rise');
+  void content.offsetWidth;
+  content.classList.add('rise');
+  var all = grid.querySelectorAll('.door');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('current');
+  btn.classList.add('current');
+  if (opened.indexOf(day) === -1) {
+    opened.push(day);
+    saveOpened();
+    btn.classList.add('opened');
+  }
+}
+</script>
+</body>
+</html>
